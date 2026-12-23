@@ -14,6 +14,16 @@
 # limitations under the License.
 #
 
+# Boot animation
+TARGET_SCREEN_HEIGHT := 1600
+TARGET_SCREEN_WIDTH := 720
+
+# Virtual A/B (must be set before inheriting common.mk)
+TARGET_IS_VAB := true
+
+# Shipping API (must be set before inheriting common.mk)
+PRODUCT_SHIPPING_API_LEVEL := 34
+
 # Inherit from motorola sm6375-common
 $(call inherit-product, device/motorola/sm6375-common/common.mk)
 
@@ -45,7 +55,7 @@ PRODUCT_PACKAGES += \
 
 # Camera
 PRODUCT_PACKAGES += \
-    libgui_shim_vendor
+    libgui_buffer_shim_vendor
 
 # Fingerprint
 PRODUCT_PACKAGES += \
@@ -60,19 +70,14 @@ PRODUCT_COPY_FILES += \
 
 # Power
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint-blairpro.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-blairpro.json
+    $(LOCAL_PATH)/configs/power/powerhint-blairpro.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-blairpro.json \
+    $(LOCAL_PATH)/configs/power/powerhint-fogos.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint-fogos.json
 
 # NFC
 PRODUCT_PACKAGES += \
     android.hardware.nfc@1.2-service.samsung \
     com.android.nfc_extras \
     Tag
-
-# Virtual A/B
-TARGET_IS_VAB := true
-
-# Shipping API
-PRODUCT_SHIPPING_API_LEVEL := 34
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
