@@ -7,6 +7,8 @@ persist.vendor.audio.calfile4=/vendor/etc/acdbdata/Handset_cal.acdb
 persist.vendor.audio.calfile5=/vendor/etc/acdbdata/Hdmi_cal.acdb
 persist.vendor.audio.calfile6=/vendor/etc/acdbdata/Headset_cal.acdb
 persist.vendor.audio.calfile7=/vendor/etc/acdbdata/Speaker_cal.acdb
+persist.vendor.audio.fluence.voicecomm=true
+persist.vendor.audio.voicecall.speaker.stereo=true
 
 # Bluetooth
 bluetooth.device.default_name=moto g34 5G
@@ -20,6 +22,9 @@ vendor.display.svi.config=1
 ro.vendor.display.sensortype=2
 vendor.display.svi.config_path=/vendor/etc/SVIConfig.xml
 
+# Fingerprint
+vendor.false_touch_quality=38
+
 # Motorola
 ro.mot.build.customerid=global
 
@@ -27,13 +32,18 @@ ro.mot.build.customerid=global
 ro.nfc.port=I2C
 persist.vendor.nfc.config_secfile_name=libnfc-sec-nci.conf
 
+# Radio
+ro.vendor.radio.imei.sv=20
+
 # Sensor
 ro.vendor.sensors.prox_for_call=true
 
 # Surfaceflinger
+debug.sf.high_speed_scroll_factor=0
 ro.surface_flinger.has_HDR_display=false
 ro.surface_flinger.has_wide_color_display=false
-ro.surface_flinger.set_idle_timer_ms=200
-ro.surface_flinger.set_touch_timer_ms=1000
+ro.surface_flinger.set_idle_timer_ms=500
+ro.surface_flinger.set_touch_timer_ms=500
+ro.surface_flinger.uclamp.min=512
 ro.surface_flinger.use_smart_90_for_video=true
 vendor.hw.sf.IdleLazyResetThresholdT=1000
